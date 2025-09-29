@@ -13,7 +13,7 @@ export default function Footer() {
               </Link>
               <p className="footer-description">
                 CHR Green Company est votre partenaire de confiance pour toutes vos solutions 
-                photovoltaïques. Installateur agréé ANME, nous transformons l'énergie solaire 
+                photovoltaïques. Installateur agréé ANME, nous transformons l&apos;énergie solaire 
                 en opportunités durables.
               </p>
               <div className="social-links">
@@ -90,7 +90,7 @@ export default function Footer() {
           <div className="col-md-6">
             <div className="footer-legal">
               <Link href="/privacy">Politique de Confidentialité</Link>
-              <Link href="/terms">Conditions d'Utilisation</Link>
+              <Link href="/terms">Conditions d&apos;Utilisation</Link>
               <Link href="/cookies">Cookies</Link>
             </div>
           </div>

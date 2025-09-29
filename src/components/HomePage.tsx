@@ -48,7 +48,7 @@ export default function HomePage() {
                 <div className="hero-stats">
                   <div className="stat-item">
                     <span className="stat-number">3+</span>
-                    <span className="stat-label">Années d'Expérience</span>
+                    <span className="stat-label">Années d&apos;Expérience</span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-number">4000+</span>
@@ -77,7 +77,7 @@ export default function HomePage() {
                 <div className="stat-content">
                   <h3 className="stat-number" data-count="3453">0</h3>
                   <h5 className="stat-title">Clients Satisfaits</h5>
-                  <p className="stat-description">Plus de 3 ans d'expérience dans l'installation photovoltaïque en Tunisie</p>
+                  <p className="stat-description">Plus de 3 ans d&apos;expérience dans l&apos;installation photovoltaïque en Tunisie</p>
               </div>
             </div>
                 </div>
@@ -101,7 +101,7 @@ export default function HomePage() {
                 <div className="stat-content">
                   <h3 className="stat-number" data-count="2027">0</h3>
                   <h5 className="stat-title">Agrément ANME</h5>
-                  <p className="stat-description">Installateur certifié photovoltaïque jusqu'en 2027</p>
+                  <p className="stat-description">Installateur certifié photovoltaïque jusqu&apos;en 2027</p>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default function HomePage() {
                   </div>
                 <div className="experience-badge">
                   <div className="badge-number">3+</div>
-                  <div className="badge-text">Années d'Excellence</div>
+                  <div className="badge-text">Années d&apos;Excellence</div>
                 </div>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function HomePage() {
               </h2>
               <p className="section-description">
                 CHR Green Company est une SARL tunisienne spécialisée dans les solutions solaires photovoltaïques. 
-                Installateur agréé ANME avec plus de 3 ans d'expérience, nous transformons l'énergie solaire en 
+                Installateur agréé ANME avec plus de 3 ans d&apos;expérience, nous transformons l&apos;énergie solaire en 
                 opportunités durables pour nos clients.
               </p>
               <div className="features-list">
@@ -326,7 +326,7 @@ export default function HomePage() {
                       </div>
                   <div className="feature-content">
                     <h5>Certification ANME</h5>
-                    <p>Installateur agréé par l'Agence Nationale pour la Maîtrise de l'Énergie</p>
+                    <p>Installateur agréé par l&apos;Agence Nationale pour la Maîtrise de l&apos;Énergie</p>
                     </div>
                   </div>
                 <div className="feature-card">
@@ -335,7 +335,7 @@ export default function HomePage() {
                       </div>
                   <div className="feature-content">
                     <h5>Installation Rapide</h5>
-                    <p>Délais d'installation optimisés pour votre satisfaction</p>
+                    <p>Délais d&apos;installation optimisés pour votre satisfaction</p>
                       </div>
                 </div>
                 <div className="feature-card">
@@ -528,8 +528,8 @@ export default function HomePage() {
                     Obtenez Votre <span className="text-primary">Devis Gratuit</span>
                   </h2>
                   <p className="section-description">
-                    Transformez votre projet solaire en réalité. Notre équipe d'experts vous accompagne dans 
-                    l'étude et la réalisation de votre installation photovoltaïque personnalisée.
+                    Transformez votre projet solaire en réalité. Notre équipe d&apos;experts vous accompagne dans 
+                    l&apos;étude et la réalisation de votre installation photovoltaïque personnalisée.
                   </p>
                   <div className="quote-highlights">
                     <div className="highlight-item">
@@ -678,7 +678,7 @@ export default function HomePage() {
                           required 
                         />
                         <label className="form-check-label" htmlFor="privacy">
-                          J'accepte la <Link href="/privacy">politique de confidentialité</Link> et 
+                          J&apos;accepte la <Link href="/privacy">politique de confidentialité</Link> et 
                           consens au traitement de mes données personnelles *
                         </label>
                       </div>
