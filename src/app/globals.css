@@ -68,6 +68,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Add padding to account for fixed header */
+@media (min-width: 768px) {
+  body {
+    padding-top: 6rem; /* Topbar height + navbar height */
+  }
+}
+
+@media (max-width: 767.98px) {
+  body {
+    padding-top: 4rem; /* Just navbar height on mobile */
+  }
+}
+
 /* Section Badge Styles */
 .section-badge {
   display: inline-block;
@@ -110,6 +123,15 @@ body {
   display: flex;
   align-items: center;
   overflow: hidden;
+  margin-top: -6rem; /* Offset body padding */
+  padding-top: 6rem; /* Restore space for header */
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    margin-top: -4rem; /* Offset body padding on mobile */
+    padding-top: 4rem; /* Restore space for header on mobile */
+  }
 }
 
 .hero-video-container {
@@ -1077,10 +1099,15 @@ body {
 
 /* Header Styles */
 .topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   background: var(--secondary);
   color: white;
   padding: 0.5rem 0;
   font-size: 0.875rem;
+  z-index: 1000;
 }
 
 .topbar-info {
@@ -1139,15 +1166,139 @@ body {
 }
 
 .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   background: white;
   box-shadow: var(--shadow-sm);
   padding: 0.75rem 0;
   transition: var(--transition);
+  z-index: 999;
+}
+
+/* Adjust navbar position when topbar is visible on desktop */
+@media (min-width: 768px) {
+  .navbar {
+    top: 2.5rem; /* Height of topbar */
+  }
+}
+
+/* When topbar is hidden on mobile, navbar starts from top */
+@media (max-width: 767.98px) {
+  .navbar {
+    top: 0;
+  }
 }
 
 .navbar.scrolled {
   padding: 0.5rem 0;
   box-shadow: var(--shadow);
+}
+
+/* Transparent Navbar Styles */
+.navbar-transparent {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Adjust transparent navbar position when topbar is visible */
+@media (min-width: 768px) {
+  .navbar-transparent {
+    top: 2.5rem !important; /* Height of topbar */
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar-transparent {
+    top: 0 !important;
+  }
+}
+
+.navbar-transparent .nav-link {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-transparent .nav-link:hover,
+.navbar-transparent .nav-link.active {
+  color: var(--primary-light) !important;
+}
+
+.navbar-transparent .navbar-toggler-icon,
+.navbar-transparent .navbar-toggler-icon::before,
+.navbar-transparent .navbar-toggler-icon::after {
+  background: white !important;
+}
+
+.navbar-transparent .dropdown-toggle::after {
+  color: white !important;
+}
+
+.navbar-transparent .btn-cta {
+  background: rgba(0, 192, 160, 0.2) !important;
+  border: 1px solid rgba(0, 192, 160, 0.4) !important;
+  color: white !important;
+  backdrop-filter: blur(5px);
+}
+
+.navbar-transparent .btn-cta:hover {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: white !important;
+  transform: translateY(-2px);
+}
+
+/* Scrolled Navbar Styles */
+.navbar-scrolled {
+  background: white !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow) !important;
+}
+
+/* Adjust scrolled navbar position when topbar is visible */
+@media (min-width: 768px) {
+  .navbar-scrolled {
+    top: 2.5rem !important; /* Height of topbar */
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar-scrolled {
+    top: 0 !important;
+  }
+}
+
+.navbar-scrolled .nav-link {
+  color: var(--secondary) !important;
+  text-shadow: none;
+}
+
+.navbar-scrolled .nav-link:hover,
+.navbar-scrolled .nav-link.active {
+  color: var(--primary) !important;
+}
+
+.navbar-scrolled .navbar-toggler-icon,
+.navbar-scrolled .navbar-toggler-icon::before,
+.navbar-scrolled .navbar-toggler-icon::after {
+  background: var(--secondary) !important;
+}
+
+.navbar-scrolled .dropdown-toggle::after {
+  color: var(--secondary) !important;
+}
+
+.navbar-scrolled .btn-cta {
+  background: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+  color: white !important;
+  backdrop-filter: none;
 }
 
 .navbar-brand {
@@ -1466,8 +1617,8 @@ body {
   }
   
   .navbar-brand .brand-logo {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
   }
   
   .footer-brand-logo {
@@ -1502,8 +1653,8 @@ body {
   }
   
   .navbar-brand .brand-logo {
-    width: 55px;
-    height: 55px;
+    width: 75px;
+    height: 75px;
   }
   
   .footer-brand-logo {
@@ -1662,6 +1813,34 @@ body {
     margin-top: 1rem;
     width: 100%;
     justify-content: center;
+  }
+  
+  /* Mobile Transparent Navbar */
+  .navbar-transparent .navbar-nav {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: var(--radius-lg);
+    margin: 1rem 0.5rem 0;
+  }
+  
+  .navbar-transparent .navbar-nav .nav-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: white !important;
+  }
+  
+  .navbar-transparent .dropdown-menu {
+    background: rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(5px);
+  }
+  
+  .navbar-transparent .dropdown-item {
+    color: white !important;
+  }
+  
+  .navbar-transparent .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--primary-light) !important;
   }
 }
 

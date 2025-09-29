@@ -2,10 +2,22 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const heroHeight = window.innerHeight * 0.8; // 80% of viewport height
+      setIsScrolled(scrollTop > heroHeight);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
@@ -52,7 +64,7 @@ export default function Header() {
       </div>
 
       {/* Modern Navbar */}
-      <nav className="navbar navbar-expand-lg navbar-light sticky-top">
+      <nav className={`navbar navbar-expand-lg navbar-light sticky-top ${isScrolled ? 'navbar-scrolled' : 'navbar-transparent'}`}>
         <div className="container">
           <Link href="/" className="navbar-brand">
             <Image src="/logo.png" alt="CHR Green Company" width={70} height={70} className="brand-logo" />
